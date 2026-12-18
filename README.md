@@ -1,16 +1,16 @@
-# Week 11: The Streamlit app
+# Week 12: AI assistant and finish
 
-**This week your project gains:** a Streamlit web app: register, log in, then look at, search, chart and change your data.
+**This week your project gains:** an Ask AI page (Groq or ChatGPT) that answers questions about your data, a README, and (optional) automatic tests.
 
 ```
 CST1510_CW2/
-  main.py                 (new) home page: Log in and Register
-  pages/                  (new)
-    1_Data.py  2_Dashboard.py  3_Manage.py
-  app_model/session.py    (new) remembers who is logged in
+  app_model/ai.py             (new)
+  pages/4_Ask_AI.py           (new)
+  requirements.txt            (new)
+  README.md                   (new)
+  tests/test_project.py       (new, optional)
+  .streamlit/secrets.toml     (private, never uploaded)
 ```
-
-Everything else is last week's code. The pages only call functions from `app_model`; they never write SQL.
 
 ---
 
@@ -18,27 +18,28 @@ Everything else is last week's code. The pages only call functions from `app_mod
 
 | Do |
 |---|
-| **Demo:** run `streamlit run main.py` in `DEMO/project/` and click through every page |
-| Topic: `01 - Your First App/` (scripts that rerun) |
-| Topic: `02 - Displaying Data and Widgets/` (tables, widgets, filters, charts) |
-| Topic: `03 - Wiring In Your Login/` (`session_state`, forms, protected pages, one guard function) |
-| Topic: `04 - Layout, Caching and Deployment/` (columns, tabs, the `pages/` folder) |
+| **Demo:** ask the Ask AI page a question about the earthquake data; then run `python -m pytest` |
+| Topic: `01 - API Keys, Reviewed/` (keeping a key out of code) |
+| Topic: `02 - Calling the ChatGPT API/` (messages, roles, history, Groq, a Streamlit chat page) |
+| Topic: `03 - Testing Your App/` (optional: pytest, `tmp_path`, fakes instead of the network) |
+| Topic: `04 - Deploying/` (optional: putting it online) |
 
 ## Lab
 
-Everything is in `LAB/W11_Lab.ipynb`.
+Everything is in `LAB/W12_Lab.ipynb`.
 
 | Part | |
 |---|---|
-| Steps 1 and 2 | first app, session state and forms |
-| Step 3 | register and log in (`session.py`, `main.py`) |
-| Step 4 | the Data page (**core ends here**) |
-| Steps 5 and 6 | Dashboard and Manage (next stage; finish before Week 12) |
+| Steps 1 to 3 | key, first call, conversation history |
+| Step 4 | `app_model/ai.py` |
+| Step 5 | the chat page |
+| Step 6 | tests (optional) |
+| Step 7 | README, final walk-through, commit |
 
 ## Folder
 
 | | |
 |---|---|
-| `DEMO/project/` | the instructor's working example after this week |
+| `DEMO/project/` | the instructor's finished example (earthquakes) |
 | `LAB/` | the step-by-step notebook |
 | `0x - topic folders` | walkthrough + examples |
