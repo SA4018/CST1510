@@ -1,17 +1,16 @@
-# Week 10: Move to a database
+# Week 11: The Streamlit app
 
-**This week your project gains:** a SQLite database (`DATA/app.db`) for the users and the API data, and the code moves into a package called `app_model`.
+**This week your project gains:** a Streamlit web app: register, log in, then look at, search, chart and change your data.
 
 ```
 CST1510_CW2/
-  fetch_data.py       (Week 8)
-  load_data.py        (new) copies users.txt and raw.csv into the database
-  app_model/          (new)
-    __init__.py  db.py  schema.py  users.py  records.py
-  DATA/raw.csv  DATA/app.db
+  main.py                 (new) home page: Log in and Register
+  pages/                  (new)
+    1_Data.py  2_Dashboard.py  3_Manage.py
+  app_model/session.py    (new) remembers who is logged in
 ```
 
-`auth.py` from Week 9 is replaced by `app_model/users.py`. The two hash functions are copied across unchanged.
+Everything else is last week's code. The pages only call functions from `app_model`; they never write SQL.
 
 ---
 
@@ -19,28 +18,27 @@ CST1510_CW2/
 
 | Do |
 |---|
-| **Demo:** run `python load_data.py` in `DEMO/project/` and watch 500 rows land in a table |
-| Topic: `01 - Connecting and Creating Tables/` (`connect`, `CREATE TABLE`, types) |
-| Topic: `02 - Inserting and Querying/` (`INSERT`, `SELECT`, `WHERE`, injection, `COUNT` and `GROUP BY`) |
-| Topic: `03 - Updating, Deleting and the Safe Pattern/` (`UPDATE`, `DELETE`, `with`) |
-| Topic: `04 - Migrating Real Data In/` (CSV files into tables with pandas, `rowid`, `read_sql`) |
-| Topic: `05 - Splitting Code into a Package/` (modules, `__init__.py`, imports; needed for the `app_model` package) |
+| **Demo:** run `streamlit run main.py` in `DEMO/project/` and click through every page |
+| Topic: `01 - Your First App/` (scripts that rerun) |
+| Topic: `02 - Displaying Data and Widgets/` (tables, widgets, filters, charts) |
+| Topic: `03 - Wiring In Your Login/` (`session_state`, forms, protected pages, one guard function) |
+| Topic: `04 - Layout, Caching and Deployment/` (columns, tabs, the `pages/` folder) |
 
 ## Lab
 
-Do `LAB/W10_SQL_Basics.ipynb` first (plain SQL, no Python). Then `LAB/W10_Lab.ipynb`:
+Everything is in `LAB/W11_Lab.ipynb`.
 
 | Part | |
 |---|---|
-| Steps 1 to 3 | `sqlite3` in Python, `?` placeholders, functions that take `conn` |
-| Step 4 | pandas: `to_sql` and `read_sql` |
-| Step 5 | build the `app_model` package: `db.py`, `schema.py`, `users.py`, `records.py` |
-| Steps 6 to 8 | `load_data.py`, check everything, keep the database private, commit |
+| Steps 1 and 2 | first app, session state and forms |
+| Step 3 | register and log in (`session.py`, `main.py`) |
+| Step 4 | the Data page (**core ends here**) |
+| Steps 5 and 6 | Dashboard and Manage (next stage; finish before Week 12) |
 
 ## Folder
 
 | | |
 |---|---|
 | `DEMO/project/` | the instructor's working example after this week |
-| `LAB/` | the step-by-step notebooks |
+| `LAB/` | the step-by-step notebook |
 | `0x - topic folders` | walkthrough + examples |
